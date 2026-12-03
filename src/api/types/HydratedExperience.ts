@@ -4,7 +4,7 @@ import type * as ContentfulViewDelivery from "../index.js";
 
 export interface HydratedExperience {
     sys: HydratedExperience.Sys;
-    nodes: ContentfulViewDelivery.RenamedHydratedTreeNode[];
+    nodes: ContentfulViewDelivery.GetSpacesSpaceIdDestinationsDestinationIdNodesNodeIdExperiences2200Schema0[];
     errors: HydratedExperience.Errors.Item[];
     extensions?: HydratedExperience.Extensions | undefined;
 }
@@ -167,7 +167,10 @@ export namespace HydratedExperience {
                 stableId: string;
                 random: number;
                 audiences: string[];
-                traits: Record<string, ContentfulViewDelivery.JsonValue>;
+                traits: Record<
+                    string,
+                    ContentfulViewDelivery.GetSpacesSpaceIdDestinationsDestinationIdNodesNodeIdExperiences2200Schema1
+                >;
                 location: Profile.Location;
                 session: Profile.Session;
                 jurisdiction?: Profile.Jurisdiction | undefined;
