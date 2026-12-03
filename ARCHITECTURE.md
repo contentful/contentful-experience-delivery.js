@@ -47,6 +47,13 @@ on top of new output — see
 `.fern/verify.sh` is the generator's post-generation gate: `pnpm install`,
 `pnpm build`, `pnpm test`.
 
+The public `ContentfulExperienceDeliveryClient` export aliases the generated root
+`ContentfulViewDeliveryClient`. Its existing Destination client accepts an optional
+`environment` on each preview request. The root client carries host configuration
+through its generic type, and the Destination client dispatches to the generated
+short or scoped operation. These two source customizations use Fern Replay.
+The SDK's existing unit tests cover both the runtime routing and TypeScript API.
+
 ## Layers
 
 ```

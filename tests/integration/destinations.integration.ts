@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
-import { type ContentfulViewDelivery, ContentfulViewDeliveryClient } from "../../src/index.js";
+import { type ContentfulExperienceDelivery, ContentfulExperienceDeliveryClient } from "../../src/index.js";
 import { NotReadyError, rejectionStatus, waitFor } from "./calls.js";
 import { createDestinationFixture, type DestinationFixture, deleteDestination, runPrefix } from "./cma.js";
 import { getEnv } from "./env.js";
@@ -10,13 +10,13 @@ const env = getEnv();
 const { spaceId } = env;
 
 /** A destination resolves to experiences, or to a redirect; these tests expect experiences. */
-function experiencesOf(response: ContentfulViewDelivery.DestinationExperienceResolutionResponse) {
+function experiencesOf(response: ContentfulExperienceDelivery.DestinationExperienceResolutionResponse) {
     if (!("experiences" in response)) throw new Error("Expected resolved experiences, got a redirect");
     return response.experiences;
 }
 
 describe("destination delivery", () => {
-    const client = new ContentfulViewDeliveryClient({
+    const client = new ContentfulExperienceDeliveryClient({
         token: env.cdaToken,
         baseUrl: env.deliveryUrl,
         spaceId: env.spaceId,
@@ -71,43 +71,39 @@ describe("destination delivery", () => {
         });
 
         it("returns 404 for a folder node", async () => {
-            expect(
-                await rejectionStatus(destination.resolveByNodeId(fixture.destinationId, fixture.folderId)),
-            ).toBe(404);
+            expect(await rejectionStatus(destination.resolveByNodeId(fixture.destinationId, fixture.folderId))).toBe(
+                404,
+            );
         });
     });
 
     describe("resolveByNodeIdWithOverrides", () => {
         it("accepts personalization events", async () => {
-            const resolved = await destination.resolveByNodeIdWithOverrides(
-                fixture.destinationId,
-                fixture.homeId,
-                {
-                    extensions: {
-                        personalization: {
-                            profileId: "sdk-integration-test",
-                            events: [
-                                {
-                                    type: "component",
-                                    channel: "web",
-                                    messageId: "sdk-integration-test-1",
-                                    timestamp: new Date().toISOString(),
-                                    componentId: "sdk-integration-test",
-                                    sentAt: "2026-11-03T00:00:00.000Z",
-                                    originalTimestamp: "2026-11-03T00:00:00.000Z",
-                                    context: {
-                                        campaign: {},
-                                        library: {
-                                            name: "experience-delivery-integration-tests",
-                                            version: "0.0.0"
-                                        },
+            const resolved = await destination.resolveByNodeIdWithOverrides(fixture.destinationId, fixture.homeId, {
+                extensions: {
+                    personalization: {
+                        profileId: "sdk-integration-test",
+                        events: [
+                            {
+                                type: "component",
+                                channel: "web",
+                                messageId: "sdk-integration-test-1",
+                                timestamp: new Date().toISOString(),
+                                componentId: "sdk-integration-test",
+                                sentAt: "2026-11-03T00:00:00.000Z",
+                                originalTimestamp: "2026-11-03T00:00:00.000Z",
+                                context: {
+                                    campaign: {},
+                                    library: {
+                                        name: "experience-delivery-integration-tests",
+                                        version: "0.0.0",
                                     },
                                 },
-                            ],
-                        },
+                            },
+                        ],
                     },
                 },
-            );
+            });
 
             expect(experiencesOf(resolved)).toHaveLength(1);
         });
@@ -125,9 +121,7 @@ describe("destination delivery", () => {
             ["an unknown path", "/nope", 404],
             ["a non-absolute path", "nope", 422],
         ])("returns an error for %s", async (_what, path, status) => {
-            expect(await rejectionStatus(destination.resolveByPath(fixture.destinationId, { path }))).toBe(
-                status,
-            );
+            expect(await rejectionStatus(destination.resolveByPath(fixture.destinationId, { path }))).toBe(status);
         });
     });
 });

@@ -1,4 +1,4 @@
-import { ContentfulViewDeliveryError } from "../../src/index.js";
+import { ContentfulExperienceDeliveryError } from "../../src/index.js";
 
 /** Thrown by a poll callback to say "reached the API, but not the expected state yet". */
 export class NotReadyError extends Error {}
@@ -16,7 +16,7 @@ export async function waitFor<T>(what: string, fn: () => Promise<T>, timeoutMs =
         } catch (error) {
             const notYet =
                 error instanceof NotReadyError ||
-                (error instanceof ContentfulViewDeliveryError && error.statusCode === 404);
+                (error instanceof ContentfulExperienceDeliveryError && error.statusCode === 404);
             if (!notYet) throw error;
             last = error instanceof Error ? error.message : String(error);
         }
@@ -30,7 +30,7 @@ export async function rejectionStatus(call: Promise<unknown>): Promise<number | 
     try {
         await call;
     } catch (error) {
-        if (error instanceof ContentfulViewDeliveryError) return error.statusCode;
+        if (error instanceof ContentfulExperienceDeliveryError) return error.statusCode;
         throw error;
     }
     throw new Error("Expected the call to fail, but it succeeded");

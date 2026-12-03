@@ -1,6 +1,6 @@
-import { ContentfulViewDeliveryClient, ContentfulViewDeliveryEnvironment } from "../src/index.js";
+import { ContentfulExperienceDeliveryClient, ContentfulExperienceDeliveryEnvironment } from "../src/index.js";
 
-const preview = ContentfulViewDeliveryEnvironment.Preview;
+const preview = ContentfulExperienceDeliveryEnvironment.Preview;
 const options = { spaceId: "space", environmentId: "root-environment", token: "token" };
 
 function recordRequests() {
@@ -14,7 +14,7 @@ function recordRequests() {
 
 it("selects the Destination environment per call for sitemap, path, and node requests", async () => {
     const { fetch, requests } = recordRequests();
-    const client = new ContentfulViewDeliveryClient({ ...options, environment: preview, fetch });
+    const client = new ContentfulExperienceDeliveryClient({ ...options, environment: preview, fetch });
     const destination = client.destination;
     const overrides = { extensions: { personalization: { profileId: "visitor" } } };
     expect(destination).not.toHaveProperty("preview");
@@ -47,11 +47,11 @@ it("selects the Destination environment per call for sitemap, path, and node req
 
 it("allows only the effective preview host to send an environment-scoped request", async () => {
     const { fetch, requests } = recordRequests();
-    const delivery = new ContentfulViewDeliveryClient({ ...options, fetch });
-    const overridden = new ContentfulViewDeliveryClient({
+    const delivery = new ContentfulExperienceDeliveryClient({ ...options, fetch });
+    const overridden = new ContentfulExperienceDeliveryClient({
         ...options,
         environment: preview,
-        baseUrl: ContentfulViewDeliveryEnvironment.Default,
+        baseUrl: ContentfulExperienceDeliveryEnvironment.Default,
         fetch,
     });
     const request = { path: "/home", environment: "staging" };
@@ -63,7 +63,7 @@ it("allows only the effective preview host to send an environment-scoped request
     );
     expect(requests).toHaveLength(0);
 
-    const previewFromSupplier = new ContentfulViewDeliveryClient({
+    const previewFromSupplier = new ContentfulExperienceDeliveryClient({
         ...options,
         baseUrl: async (): Promise<typeof preview> => preview,
         fetch,
