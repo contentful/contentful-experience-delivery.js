@@ -21,14 +21,7 @@ export namespace HydratedExperienceExtensionsPersonalizationChangesItem {
             variantIndex: number;
         }
 
-        export type Value =
-            | string
-            | boolean
-            | number
-            | Record<
-                  string,
-                  ContentfulViewDelivery.GetSpacesSpaceIdDestinationsDestinationIdNodesNodeIdExperiences2200Schema3
-              >;
+        export type Value = string | boolean | number | Record<string, ContentfulViewDelivery.JsonValue>;
     }
 
     export interface Experience {
