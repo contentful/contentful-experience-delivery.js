@@ -26,3 +26,9 @@ tests/integration
 vitest.integration.config.mts
 .github/workflows/integration.yml
 .github/workflows/fern-lockfile.yml
+
+# Public Destination request API around the generated route clients
+src/index.ts
+src/DeliveryClient.ts
+src/DestinationRequests.ts
+tests/custom.test.ts
