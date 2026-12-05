@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, inject, it } from "vitest";
-import { ContentfulViewDeliveryClient } from "../../src/index.js";
+import { ContentfulExperienceDeliveryClient } from "../../src/index.js";
 import { rejectionStatus, waitFor } from "./calls.js";
 import { getEnv } from "./env.js";
 
@@ -9,13 +9,13 @@ const { spaceId, envId } = env;
 const locale = "en-US";
 
 describe("experience delivery and preview", () => {
-    const client = new ContentfulViewDeliveryClient({
+    const client = new ContentfulExperienceDeliveryClient({
         token: env.cdaToken,
         baseUrl: env.deliveryUrl,
         spaceId: env.spaceId,
         environmentId: env.envId,
     });
-    const previewClient = new ContentfulViewDeliveryClient({
+    const previewClient = new ContentfulExperienceDeliveryClient({
         token: env.cpaToken,
         baseUrl: env.previewUrl,
         spaceId: env.spaceId,
@@ -23,12 +23,8 @@ describe("experience delivery and preview", () => {
     });
 
     beforeAll(async () => {
-        await waitFor("published experience on delivery", () =>
-            client.experience.get(experienceId, { locale }),
-        );
-        await waitFor("draft experience on preview", () =>
-            previewClient.experience.get(draftExperienceId, { locale }),
-        );
+        await waitFor("published experience on delivery", () => client.experience.get(experienceId, { locale }));
+        await waitFor("draft experience on preview", () => previewClient.experience.get(draftExperienceId, { locale }));
     });
 
     it("experience.get returns the published experience", async () => {

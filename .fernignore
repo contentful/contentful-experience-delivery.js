@@ -26,3 +26,7 @@ tests/integration
 vitest.integration.config.mts
 .github/workflows/integration.yml
 .github/workflows/fern-lockfile.yml
+
+# Public Experience exports and Destination request coverage
+src/index.ts
+tests/custom.test.ts

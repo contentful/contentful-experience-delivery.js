@@ -2,6 +2,9 @@
 
 export const ContentfulViewDeliveryEnvironment = {
     Default: "https://xdn.contentful.com",
+    Preview: "https://preview.xdn.contentful.com",
 } as const;
 
-export type ContentfulViewDeliveryEnvironment = typeof ContentfulViewDeliveryEnvironment.Default;
+export type ContentfulViewDeliveryEnvironment =
+    | typeof ContentfulViewDeliveryEnvironment.Default
+    | typeof ContentfulViewDeliveryEnvironment.Preview;
