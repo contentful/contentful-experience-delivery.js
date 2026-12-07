@@ -1,3 +1,30 @@
+## 2.0.0 - 2026-12-07
+* feat!: refine HydratedExperience and tighten DataAssembly/I18N types
+* Replace loosely-typed `Record<string, unknown>` fields with strongly-typed
+* interfaces across several hydrated view types, and fully expand the previously
+* stub `HydratedExperience` interface into a rich, deeply-nested type hierarchy.
+* Also add a `Preview` environment constant and new exported schema types for
+* destination node experiences.
+* Key changes:
+* `HydratedExperience` — replaced stub `sys/nodes/errors/extensions` fields
+* (`Record<string, unknown>`) with fully-typed nested namespace interfaces,
+* breaking any code that relied on the old loose shape
+* `HydratedExperienceView`, `HydratedFragmentView`, `HydratedView` —
+* `DataAssemblies.Item.parameters` and `.return` changed from
+* `Record<string, unknown>` to `Record<string, DataAssemblyValue>` /
+* `DataAssemblyValue`, breaking callers that assigned arbitrary objects
+* `Error_.I18NContext.parameters` — narrowed from
+* `Record<string, unknown>` to `Record<string, I18NParameterValue>`,
+* breaking callers passing non-`I18NParameterValue` values
+* `ContentfulViewDeliveryEnvironment` — added `Preview` constant and widened
+* the union type to include the preview URL
+* New exported types: `DataAssemblyValue`, `I18NParameterValue`,
+* `HydratedExperienceExtensionsPersonalizationChangesItem`,
+* `HydratedExperienceExtensionsSourceMapLayersItem`, and several
+* `GetSpacesSpaceIdDestinationsDestinationIdNodesNodeIdExperiences2200Schema*`
+* recursive JSON-value types
+* 🌿 Generated with Fern
+
 # Changelog
 
 ## [1.0.0-dev.13] - 2026-11-10
