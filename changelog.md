@@ -1,4 +1,4 @@
-## 1.1.0 - 2026-12-08
+## [1.0.0-dev.14] - 2026-11-10
 ### Added
 * **`PreviewClient`** — new sub-client at `client.destination.preview` (also exported from `./destination/preview`) providing preview-mode destination resolution via `sitemap`, `resolveByNodeId`, `resolveByNodeIdWithOverrides`, `resolveByPath`, and `resolveByPathWithOverrides` methods.
 * **`ContentfulViewDeliveryEnvironment.Preview`** — new `"https://preview.xdn.contentful.com"` environment constant added to the `ContentfulViewDeliveryEnvironment` type.
