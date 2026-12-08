@@ -1,3 +1,16 @@
+## 2.0.0 - 2026-12-08
+* feat!: refine HydratedExperience and tighten DataAssembly/I18N types
+* Replace loosely-typed `Record<string, unknown>` fields with strongly-typed
+* interfaces across several hydrated view types, and fully expand the previously
+* stub `HydratedExperience` interface into a rich, deeply-nested type hierarchy.
+* Key changes:
+* `HydratedExperience` — replaced `sys: Record<string, unknown>`, `nodes: Record<string, unknown>[]`, and `errors: Record<string, unknown>[]` with fully-typed `HydratedExperience.Sys`, `GetSpacesSpaceIdDestinationsDestinationIdNodesNodeIdExperiences2200Schema0[]`, and `HydratedExperience.Errors.Item[]`
+* `HydratedExperienceView`, `HydratedFragmentView`, `HydratedView` — `DataAssemblies.Item.parameters` and `.return` changed from `Record<string, unknown>` to `Record<string, DataAssemblyValue>` / `DataAssemblyValue`
+* `Error_.I18NContext.parameters` — changed from `Record<string, unknown>` to `Record<string, I18NParameterValue>`
+* New exported types: `DataAssemblyValue`, `I18NParameterValue`, `HydratedExperienceExtensionsPersonalizationChangesItem`, `HydratedExperienceExtensionsSourceMapLayersItem`, and several `GetSpacesSpaceIdDestinationsDestinationIdNodesNodeIdExperiences2200Schema*` variants
+* `package.json` — relaxed Node.js engine requirement from `>=22.0.0` to `>=18.0.0` and downgraded dev tooling versions
+* 🌿 Generated with Fern
+
 # Changelog
 
 ## [1.0.0-dev.13] - 2026-11-10
