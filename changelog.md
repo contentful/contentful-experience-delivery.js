@@ -1,3 +1,18 @@
+## 2.0.0 - 2026-12-08
+* feat!: refine HydratedExperience and DataAssemblyValue types, add Preview environment
+* This release significantly expands the type fidelity of `HydratedExperience`,
+* introduces several new exported types, adds a Preview environment constant, and
+* tightens a number of previously loosely-typed fields — some of which are breaking
+* changes for existing consumers.
+* Key changes:
+* **BREAKING**: `HydratedExperience.sys`, `.nodes`, `.errors`, and `.extensions` are now strongly typed (replacing `Record<string, unknown>` / `Record<string, unknown>[]`) — callers that relied on the old loose types will need to update their code
+* **BREAKING**: `HydratedExperienceView`, `HydratedFragmentView`, and `HydratedView` `DataAssemblies.Item.parameters` and `.return` changed from `Record<string, unknown>` to `Record<string, DataAssemblyValue>` / `DataAssemblyValue`
+* **BREAKING**: `Error_.I18NContext.parameters` changed from `Record<string, unknown>` to `Record<string, I18NParameterValue>`
+* Added `ContentfulViewDeliveryEnvironment.Preview` constant (`https://preview.xdn.contentful.com`) and widened the environment union type
+* Added new exported types: `DataAssemblyValue`, `I18NParameterValue`, `HydratedExperienceExtensionsPersonalizationChangesItem`, `HydratedExperienceExtensionsSourceMapLayersItem`, and several `GetSpacesSpaceIdDestinationsDestinationIdNodesNodeIdExperiences2200Schema*` types
+* Downgraded dev dependencies (`vitest`, `typescript`, `@biomejs/biome`, `license-checker-rseidelsohn`, `pnpm`) and broadened Node.js engine requirement to `>=18.0.0`
+* 🌿 Generated with Fern
+
 # Changelog
 
 ## [1.0.0-dev.13] - 2026-11-10
