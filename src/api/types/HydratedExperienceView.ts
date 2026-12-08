@@ -376,8 +376,8 @@ export namespace HydratedExperienceView {
             export namespace DataAssemblies {
                 export interface Item {
                     id: string;
-                    parameters: Record<string, unknown>;
-                    return: Record<string, unknown>;
+                    parameters: Record<string, ContentfulViewDelivery.DataAssemblyValue>;
+                    return: ContentfulViewDelivery.DataAssemblyValue;
                 }
             }
 
