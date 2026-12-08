@@ -1,12 +1,12 @@
 # Contentful Experiences Delivery and Preview Client TypeScript Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fcontentful%2Fcontentful-experience-delivery.js)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Contentful%2FTypeScript)
 [![npm shield](https://img.shields.io/npm/v/@contentful/experience-delivery)](https://www.npmjs.com/package/@contentful/experience-delivery)
 
 > ⚠️ **Dev build.** Published to npm as a pre-release (`dev` tag). APIs are unstable and will change.
 
 A TypeScript client for delivering and previewing Contentful Experiences.
-Fetch fully resolved Views and personalized Experiences with rich, typed responses
+Fetch fully resolved and personalized Experiences with rich, typed responses
 and first-class IntelliSense.
 
 
@@ -14,7 +14,6 @@ and first-class IntelliSense.
 
 - [Installation](#installation)
 - [Reference](#reference)
-- [Available Methods](#available-methods)
 - [Usage](#usage)
 - [Available Methods](#available-methods)
 - [Authentication](#authentication)
@@ -47,26 +46,10 @@ npm i -s @contentful/experience-delivery
 
 A full reference for this library is available [here](https://github.com/contentful/contentful-experience-delivery.js/blob/HEAD/./reference.md).
 
-## Available Methods
-
-| Resource | Method | Description | Example params | Returns |
-|---|---|---|---|---|
-| `experience` | `get` | Fetches a fully hydrated, published Experience (Studio View) by id. | `"spaceId", "environmentId", "experienceId", { locale: "en-US", preview: "true" }` | `HydratedView \| HydratedExperienceView` |
-| `experience` | `getWithOverrides` | Same as `get`, but lets you pass personalization `parameters`/`extensions` in the body to preview an overridden variant without publishing it. | `"spaceId", "environmentId", "experienceId", { locale: "en-US", parameters: { utm_source: "newsletter" } }` | `HydratedView \| HydratedExperienceView` |
-| `destination` | `sitemap` | Lists the paths published under a Destination, paginated. | `"spaceId", "destinationId", { limit: 50, pageNext: "cursor" }` | `DestinationSitemap` |
-| `destination` | `resolveByNodeId` | Resolves the Experience(s) attached to a specific sitemap node id. | `"spaceId", "destinationId", "nodeId", { locale: "en-US" }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `destination` | `resolveByNodeIdWithOverrides` | Same as `resolveByNodeId`, with personalization `extensions` passed in the body. | `"spaceId", "destinationId", "nodeId", { locale: "en-US", extensions: {} }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `destination` | `resolveByPath` | Resolves the Experience(s) published at a given URL path on a Destination. | `"spaceId", "destinationId", { path: "/about", locale: "en-US" }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `destination` | `resolveByPathWithOverrides` | Same as `resolveByPath`, with personalization `extensions` passed in the body. | `"spaceId", "destinationId", { path: "/about", locale: "en-US", extensions: {} }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `release.experience` | `get` | Fetches an Experience as it existed in a Release (or at a point in time), for Release/timeline previews. | `"spaceId", "environmentId", "experienceId", { "release[lte]": "releaseId", locale: "en-US" }` | `HydratedView` |
-| `release.fragment` | `get` | Fetches a Fragment (Component instance) as it existed in a Release (or at a point in time). Preview only. | `"spaceId", "environmentId", "fragmentId", { "release[lte]": "releaseId", locale: "en-US" }` | `HydratedFragmentView` |
-
-All methods accept an optional trailing `requestOptions` argument (`headers`, `queryParams`, `timeoutInSeconds`, `maxRetries`, `abortSignal`) and return an `HttpResponsePromise` — `await` it directly for the typed data, or call `.withRawResponse()` to also get response headers (see [Access Raw Response Data](#access-raw-response-data)).
-
 ## Usage
 
 Instantiate the client with a Content Delivery API token, a space, and an
-environment (both of which are then reused for every call), and fetch a
+environment for Experience requests, and fetch a
 published Experience:
 
 ```typescript
@@ -89,17 +72,24 @@ See [Authentication](#authentication) for preview tokens and the
 
 ## Available Methods
 
+`spaceId` and `environmentId` are configured once on the client, not passed per call. `destination` calls only take a `destinationId` — they resolve against the space's master content regardless of the client's `environmentId`. `destination.preview` calls take the same arguments but resolve against the environment configured on the client (`environmentId`) instead of master, so you can preview a Destination's sitemap/resolution for a non-master environment such as `staging`.
+
 | Resource | Method | Description | Example params | Returns |
 |---|---|---|---|---|
-| `experience` | `get` | Fetches a fully hydrated, published Experience (Studio View) by id. | `"spaceId", "environmentId", "experienceId", { locale: "en-US", preview: "true" }` | `HydratedView \| HydratedExperienceView` |
-| `experience` | `getWithOverrides` | Same as `get`, but lets you pass personalization `parameters`/`extensions` in the body to preview an overridden variant without publishing it. | `"spaceId", "environmentId", "experienceId", { locale: "en-US", parameters: { utm_source: "newsletter" } }` | `HydratedView \| HydratedExperienceView` |
-| `destination` | `sitemap` | Lists the paths published under a Destination, paginated. | `"spaceId", "destinationId", { limit: 50, pageNext: "cursor" }` | `DestinationSitemap` |
-| `destination` | `resolveByNodeId` | Resolves the Experience(s) attached to a specific sitemap node id. | `"spaceId", "destinationId", "nodeId", { locale: "en-US" }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `destination` | `resolveByNodeIdWithOverrides` | Same as `resolveByNodeId`, with personalization `extensions` passed in the body. | `"spaceId", "destinationId", "nodeId", { locale: "en-US", extensions: {} }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `destination` | `resolveByPath` | Resolves the Experience(s) published at a given URL path on a Destination. | `"spaceId", "destinationId", { path: "/about", locale: "en-US" }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `destination` | `resolveByPathWithOverrides` | Same as `resolveByPath`, with personalization `extensions` passed in the body. | `"spaceId", "destinationId", { path: "/about", locale: "en-US", extensions: {} }` | `DestinationExperiencesResponse \| DestinationRedirectResponse` |
-| `release.experience` | `get` | Fetches an Experience as it existed in a Release (or at a point in time), for Release/timeline previews. | `"spaceId", "environmentId", "experienceId", { "release[lte]": "releaseId", locale: "en-US" }` | `HydratedView` |
-| `release.fragment` | `get` | Fetches a Fragment (Component instance) as it existed in a Release (or at a point in time). Preview only. | `"spaceId", "environmentId", "fragmentId", { "release[lte]": "releaseId", locale: "en-US" }` | `HydratedFragmentView` |
+| `experience` | `get` | Fetches a fully hydrated, published Experience (Studio View) by id. | `"id", { locale: "en-US", preview: "true" }` | `GetExperienceResponse` (`HydratedView \| HydratedExperienceView`) |
+| `experience` | `getWithOverrides` | Same as `get`, but lets you pass personalization `parameters`/`extensions` in the body to preview an overridden variant without publishing it. | `"id", { locale: "en-US", parameters: { utm_source: "newsletter" } }` | `GetWithOverridesExperienceResponse` (`HydratedView \| HydratedExperienceView`) |
+| `destination` | `sitemap` | Lists the paths published under a Destination's master content, paginated. | `"destinationId", { limit: 50, pageNext: "cursor" }` | `DestinationSitemap` |
+| `destination` | `resolveByNodeId` | Resolves the Experience(s) attached to a specific sitemap node id, from master. | `"destinationId", "nodeId", { locale: "en-US" }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `destination` | `resolveByNodeIdWithOverrides` | Same as `resolveByNodeId`, with personalization `extensions` passed in the body. | `"destinationId", "nodeId", { locale: "en-US", extensions: {} }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `destination` | `resolveByPath` | Resolves the Experience(s) published at a given URL path on a Destination's master content. | `"destinationId", { path: "/about", locale: "en-US" }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `destination` | `resolveByPathWithOverrides` | Same as `resolveByPath`, with personalization `extensions` passed in the body. | `"destinationId", { path: "/about", locale: "en-US", extensions: {} }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `destination.preview` | `sitemap` | Same as `destination.sitemap`, scoped to the client's `environmentId` instead of master. | `"destinationId", { limit: 50, pageNext: "cursor" }` | `DestinationSitemap` |
+| `destination.preview` | `resolveByNodeId` | Same as `destination.resolveByNodeId`, scoped to the client's `environmentId` instead of master. | `"destinationId", "nodeId", { locale: "en-US" }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `destination.preview` | `resolveByNodeIdWithOverrides` | Same as `destination.resolveByNodeIdWithOverrides`, scoped to the client's `environmentId` instead of master. | `"destinationId", "nodeId", { locale: "en-US", extensions: {} }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `destination.preview` | `resolveByPath` | Same as `destination.resolveByPath`, scoped to the client's `environmentId` instead of master. | `"destinationId", { path: "/about", locale: "en-US" }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `destination.preview` | `resolveByPathWithOverrides` | Same as `destination.resolveByPathWithOverrides`, scoped to the client's `environmentId` instead of master. | `"destinationId", { path: "/about", locale: "en-US", extensions: {} }` | `DestinationExperienceResolutionResponse` (`DestinationExperiencesResponse \| DestinationRedirectResponse`) |
+| `release.experience` | `get` | Fetches an Experience as it existed in a Release (or at a point in time), for Release/timeline previews. | `"id", { "release[lte]": "releaseId", locale: "en-US" }` | `HydratedView` |
+| `release.fragment` | `get` | Fetches a Fragment (Component instance) as it existed in a Release (or at a point in time). Preview only. | `"id", { "release[lte]": "releaseId", locale: "en-US" }` | `HydratedFragmentView` |
 
 All methods accept an optional trailing `requestOptions` argument (`headers`, `queryParams`, `timeoutInSeconds`, `maxRetries`, `abortSignal`) and return an `HttpResponsePromise` — `await` it directly for the typed data, or call `.withRawResponse()` to also get response headers (see [Access Raw Response Data](#access-raw-response-data)).
 
@@ -125,22 +115,33 @@ const client = new ContentfulViewDeliveryClient({
 ### Preview client
 
 For draft/unpublished content, create a separate client with a Content Preview API (CPA)
-token and the preview base URL:
+token and the preview environment:
 
 ```typescript
-import { ContentfulViewDeliveryClient } from "@contentful/experience-delivery";
+import { ContentfulViewDeliveryClient, ContentfulViewDeliveryEnvironment } from "@contentful/experience-delivery";
 
 const previewClient = new ContentfulViewDeliveryClient({
     token: process.env.CONTENTFUL_CPA_TOKEN!,
-    baseUrl: "https://preview.xdn.contentful.com",
+    environment: ContentfulViewDeliveryEnvironment.Preview,
     spaceId: "spaceId",
-    environmentId: "environmentId",
+    environmentId: "staging",
 });
 
 const draft = await previewClient.experience.get(experienceId, {
     preview: "true",
     locale: "en-US",
 });
+```
+
+`client.destination.*` calls always resolve against the space's master content,
+regardless of the client's `environmentId`. To resolve a Destination's sitemap or
+Experience lookups against a specific environment instead, use the
+`client.destination.preview.*` methods — they take the same arguments but read
+from the environment configured on the client:
+
+```typescript
+await previewClient.destination.sitemap("destinationId"); // reads master
+await previewClient.destination.preview.sitemap("destinationId"); // reads the "staging" environment
 ```
 
 ### `access_token` query parameter

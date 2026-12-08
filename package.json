@@ -1,6 +1,6 @@
 {
     "name": "@contentful/experience-delivery",
-    "version": "1.0.0-dev.13",
+    "version": "1.0.0-dev.14",
     "private": false,
     "repository": {
         "type": "git",
@@ -43,6 +43,17 @@
                 "default": "./dist/cjs/api/resources/destination/exports.js"
             },
             "default": "./dist/cjs/api/resources/destination/exports.js"
+        },
+        "./destination/preview": {
+            "import": {
+                "types": "./dist/esm/api/resources/destination/resources/preview/exports.d.mts",
+                "default": "./dist/esm/api/resources/destination/resources/preview/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/destination/resources/preview/exports.d.ts",
+                "default": "./dist/cjs/api/resources/destination/resources/preview/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/destination/resources/preview/exports.js"
         },
         "./release": {
             "import": {

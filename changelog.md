@@ -1,3 +1,11 @@
+## [1.0.0-dev.14] - 2026-11-10
+### Added
+* **`PreviewClient`** — new sub-client at `client.destination.preview` (also exported from `./destination/preview`) providing preview-mode destination resolution via `sitemap`, `resolveByNodeId`, `resolveByNodeIdWithOverrides`, `resolveByPath`, and `resolveByPathWithOverrides` methods.
+* **`ContentfulViewDeliveryEnvironment.Preview`** — new `"https://preview.xdn.contentful.com"` environment constant added to the `ContentfulViewDeliveryEnvironment` type.
+* **`SourceNode` layer variant** — added to the `HydratedExperienceViewExtensionsSourceMapLayersItem`, `HydratedFragmentViewExtensionsSourceMapLayersItem`, and `HydratedViewExtensionsSourceMapLayersItem` discriminated unions; `Slot` gains an optional `sourceEntity` field.
+* **`DataAssemblyValue` and `I18NParameterValue`** — new exported discriminated-union types replacing `unknown` for `DataAssemblies` parameter/return fields and i18n parameter values across all hydrated view types.
+* **New request interfaces** — `SitemapPreviewRequest`, `ResolveByNodeIdPreviewRequest`, `ResolveByPathPreviewRequest`, `PreviewDestinationExperiencesByNodeRequest`, and `PreviewDestinationExperiencesByPathRequest` added to support `PreviewClient` methods.
+
 # Changelog
 
 ## [1.0.0-dev.13] - 2026-11-10
