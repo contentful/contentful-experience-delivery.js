@@ -12,7 +12,8 @@ export type HydratedExperienceViewExtensionsSourceMapLayersItem =
     | ContentfulViewDelivery.HydratedExperienceViewExtensionsSourceMapLayersItem.Component
     | ContentfulViewDelivery.HydratedExperienceViewExtensionsSourceMapLayersItem.ExperienceTemplate
     | ContentfulViewDelivery.HydratedExperienceViewExtensionsSourceMapLayersItem.ExperienceFragment
-    | ContentfulViewDelivery.HydratedExperienceViewExtensionsSourceMapLayersItem.InlineExperienceFragment;
+    | ContentfulViewDelivery.HydratedExperienceViewExtensionsSourceMapLayersItem.InlineExperienceFragment
+    | ContentfulViewDelivery.HydratedExperienceViewExtensionsSourceMapLayersItem.SourceNode;
 
 export namespace HydratedExperienceViewExtensionsSourceMapLayersItem {
     export interface ComponentType {
@@ -28,6 +29,7 @@ export namespace HydratedExperienceViewExtensionsSourceMapLayersItem {
     export interface Slot {
         kind: "Slot";
         id: string;
+        sourceEntity?: number | undefined;
     }
 
     export interface Experience {
@@ -71,5 +73,11 @@ export namespace HydratedExperienceViewExtensionsSourceMapLayersItem {
         kind: "InlineExperienceFragment";
         id: string;
         dataAssembly?: number | undefined;
+    }
+
+    export interface SourceNode {
+        kind: "SourceNode";
+        sourceEntity: number;
+        id: string;
     }
 }
