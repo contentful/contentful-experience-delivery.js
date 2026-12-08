@@ -8,6 +8,7 @@ import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as ContentfulViewDelivery from "../../../index.js";
+import { PreviewClient } from "../resources/preview/client/Client.js";
 
 export declare namespace DestinationClient {
     export type Options = BaseClientOptions;
@@ -17,9 +18,14 @@ export declare namespace DestinationClient {
 
 export class DestinationClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<DestinationClient.Options>;
+    protected _preview: PreviewClient | undefined;
 
     constructor(options: DestinationClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get preview(): PreviewClient {
+        return (this._preview ??= new PreviewClient(this._options));
     }
 
     /**
