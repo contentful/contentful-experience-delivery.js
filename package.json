@@ -127,7 +127,7 @@
         "stream": false,
         "crypto": false
     },
-    "packageManager": "pnpm@12.28.0",
+    "packageManager": "pnpm@12.29.0",
     "engines": {
         "node": ">=22.0.0"
     },
