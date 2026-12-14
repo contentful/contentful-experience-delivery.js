@@ -54,7 +54,7 @@ A bare `npm install @contentful/experience-delivery` always resolves `latest` an
 
 ## Version Management
 
-The regeneration workflow in `sdk-generation-config` passes an explicit version (`1.0.0-dev.<N+1>`, the next number after the latest `v*` tag), so `package.json`, `src/version.ts`, and `.fern/metadata.json` carry that version on the regeneration PR. Do not hand-edit it there; see [the ADR](./docs/ADRs/2026-12-14-pass-explicit-sdk-version-to-fern.md). At publish time, the workflow extracts the version from the git tag and sets it ephemerally in `package.json`. The tag you push must match the version in the tree.
+The regeneration PR carries the version in `package.json`, `src/version.ts`, and `.fern/metadata.json`; do not hand-edit it there. At publish time, the workflow extracts the version from the git tag and sets it ephemerally in `package.json`. The tag you push must match the version in the tree.
 
 ## Troubleshooting
 
