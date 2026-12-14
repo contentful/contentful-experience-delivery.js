@@ -101,10 +101,15 @@ the generator emits code in exactly that style.
 ## Things not to do
 
 - **Do not commit `dist/`.** It is gitignored and produced by `pnpm build`.
-- **Do not hand-edit the version.** `package.json` stays at a Fern placeholder
-  (`0.0.0-fern-placeholder.9`); the publish workflow derives the real version
-  from the git tag at release time. `src/version.ts` and the `X-Fern-SDK-Version`
-  header in `src/BaseClient.ts` are generated from the same placeholder.
+- **Do not hand-edit the version.** The regeneration workflow in
+  `sdk-generation-config` passes an explicit `--version 1.0.0-dev.<N+1>` (the next
+  number after the latest `v*` tag), so `package.json`, `src/version.ts`, and
+  `.fern/metadata.json` already carry the right value on the regeneration PR. If one
+  is wrong, do not edit it on the PR branch: Replay records the edit as a patch and
+  re-applies it on later regenerations. Fix the workflow input and regenerate, or run
+  `fern replay status` and `fern replay forget <patch-id>` to drop the patch. The
+  publish workflow still sets the published version from the git tag. See
+  [docs/ADRs/2026-12-14-pass-explicit-sdk-version-to-fern.md](./docs/ADRs/2026-12-14-pass-explicit-sdk-version-to-fern.md).
 - **Do not push a `v*` tag.** Any tag matching `v*` triggers
   `.github/workflows/publish.yml` and publishes to GitHub Packages. See
   [RELEASING.md](./RELEASING.md).
