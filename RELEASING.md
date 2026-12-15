@@ -54,7 +54,7 @@ A bare `npm install @contentful/experience-delivery` always resolves `latest` an
 
 ## Version Management
 
-The version in `package.json` on the repo stays at a Fern placeholder. At publish time, the workflow extracts the version from the git tag and sets it ephemerally — no PR or commit needed to bump the version.
+The regeneration PR carries the version in `package.json`, `src/version.ts`, and `.fern/metadata.json`; do not hand-edit it there. At publish time, the workflow extracts the version from the git tag and sets it ephemerally in `package.json`. The tag you push must match the version in the tree.
 
 ## Troubleshooting
 

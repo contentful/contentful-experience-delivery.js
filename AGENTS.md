@@ -101,10 +101,11 @@ the generator emits code in exactly that style.
 ## Things not to do
 
 - **Do not commit `dist/`.** It is gitignored and produced by `pnpm build`.
-- **Do not hand-edit the version.** `package.json` stays at a Fern placeholder
-  (`0.0.0-fern-placeholder.9`); the publish workflow derives the real version
-  from the git tag at release time. `src/version.ts` and the `X-Fern-SDK-Version`
-  header in `src/BaseClient.ts` are generated from the same placeholder.
+- **Do not hand-edit the version.** The regeneration workflow sets it
+  (`package.json`, `src/version.ts`, `.fern/metadata.json`), and Replay would record
+  a manual edit as a patch and re-apply it on later regenerations. If the version on
+  a regeneration PR is wrong, fix it through the workflow rather than on the PR
+  branch. The publish workflow sets the published version from the git tag.
 - **Do not push a `v*` tag.** Any tag matching `v*` triggers
   `.github/workflows/publish.yml` and publishes to GitHub Packages. See
   [RELEASING.md](./RELEASING.md).
